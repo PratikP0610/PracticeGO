@@ -1,0 +1,274 @@
+@import './tokens.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--bg-app);
+}
+
+/* Custom Sleek Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-app);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
+}
+
+/* Typography Utilities */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* macOS Window Header Dots */
+.mac-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  user-select: none;
+}
+
+.mac-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.mac-dot-red {
+  background-color: #ff5f56;
+}
+
+.mac-dot-yellow {
+  background-color: #ffbd2e;
+}
+
+.mac-dot-green {
+  background-color: #27c93f;
+}
+
+/* Surfaces — Differentiated Graphite Hierarchy */
+.surface-1 {
+  background-color: var(--bg-surface-primary);
+  border: 1px solid var(--border-app);
+}
+
+.surface-2 {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-app);
+}
+
+.surface-card {
+  background-color: var(--bg-surface-primary);
+  border: 1px solid var(--border-app);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.surface-card:hover {
+  border-color: var(--border-bright);
+}
+
+.surface-interactive {
+  background-color: var(--bg-surface-primary);
+  border: 1px solid var(--border-app);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.surface-interactive:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-bright);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.badge-teal {
+  background: var(--accent-teal-muted);
+  color: var(--accent-teal);
+  border: 1px solid rgba(25, 198, 179, 0.4);
+}
+
+.badge-ips {
+  background: var(--accent-ips-muted);
+  color: var(--accent-ips);
+  border: 1px solid rgba(241, 163, 74, 0.4);
+}
+
+.badge-web {
+  background: var(--accent-web-muted);
+  color: var(--accent-web);
+  border: 1px solid rgba(85, 168, 242, 0.4);
+}
+
+.badge-maths {
+  background: var(--accent-maths-muted);
+  color: var(--accent-maths);
+  border: 1px solid rgba(66, 189, 134, 0.4);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn-primary {
+  background: var(--accent-teal);
+  color: #081a17;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: var(--accent-teal-hover);
+  box-shadow: 0 0 14px var(--accent-teal-glow);
+}
+
+.btn-secondary {
+  background: var(--bg-surface-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-app);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-bright);
+}
+
+.btn-amber {
+  background: var(--accent-ips);
+  color: #1a1105;
+  font-weight: 700;
+}
+
+.btn-amber:hover {
+  background: var(--accent-ips-hover);
+  box-shadow: 0 0 14px var(--accent-ips-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-app);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--text-muted);
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border-app);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-icon:hover {
+  color: var(--text-main);
+  background: var(--bg-surface-hover);
+  border-color: var(--border-bright);
+}
+
+/* Disabled Button States */
+.btn:disabled,
+.btn[disabled],
+.btn:disabled:hover,
+.btn[disabled]:hover,
+.btn-primary:disabled,
+.btn-primary[disabled],
+.btn-secondary:disabled,
+.btn-secondary[disabled],
+.btn-outline:disabled,
+.btn-outline[disabled],
+.btn-icon:disabled,
+.btn-icon[disabled] {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+  filter: grayscale(35%) !important;
+}
+
+/* Code Editor Syntax Token Colors */
+.code-kw { color: #f26b6b; font-weight: 600; }
+.code-type { color: #19c6b3; }
+.code-fn { color: #55a8f2; }
+.code-var { color: #f1f5f6; }
+.code-num { color: #f1a34a; }
+.code-str { color: #42bd86; }
+.code-comment { color: #788991; font-style: italic; }
+.code-op { color: #19c6b3; }

@@ -1,0 +1,56 @@
+# Node / Dependencies
+node_modules/
+*/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python / Virtual Environments
+.venv/
+*/.venv/
+venv/
+env/
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*/.pytest_cache/
+
+# Rust / Tauri Build Artifacts
+target/
+src-tauri/target/
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/binaries/
+apps/desktop/src-tauri/gen/schemas/
+
+# Build & Distribution Artifacts
+dist/
+build/
+apps/desktop/dist/
+main
+backend/bin/practicego-vision
+
+# Databases & Runtime State
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+practicego.db
+backend/practicego.sqlite
+
+# Security & Secrets
+.vault
+.env
+.env.*
+*.key
+*.pem
+*.cert
+
+# macOS / OS Artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db

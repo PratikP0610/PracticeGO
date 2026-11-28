@@ -1,0 +1,1149 @@
+PracticeGO — Product Requirements Document
+
+Version: 1.0Status: Ready for Antigravity planning and implementationPrepared: 3 November 2026Product: PracticeGO for macOSPrimary objective: Turn a learner’s own class materials and approved syllabus into a persistent, trackable practice system.
+
+Implementation instruction: Treat this document as the product source of truth. First inspect the workspace and environment, then produce a phased implementation plan and identify risks. Do not generate the entire application in one pass. Build one milestone at a time, test it, show the result, and preserve the decisions in this PRD.
+
+1. Executive summary
+
+PracticeGO is a single-user, local-first macOS learning application with three independent subject modules:
+
+IPS — Java: coding-first practice, code tracing, debugging, complexity analysis and classic algorithm problems.
+
+Mathematics — MCQ only: topic-wise multiple-choice practice, timed tests, answer explanations and revision.
+
+Web Development — JavaScript: JavaScript coding, output prediction, debugging and practical programming exercises.
+
+The learner imports PDFs, class notes, assignments, past papers or manually enters a syllabus. PracticeGO extracts and organises the material into a semester syllabus. The learner reviews and approves extracted topics before the AI can use them. Gemini generates questions that stay within the approved learning boundary and can combine current topics with previously learned topics.
+
+The application keeps the academic record on the Mac: original files, extracted text, topic history, question banks, solutions, test cases, every code attempt, scores, feedback, weak areas and revision history. Code is compiled and executed locally. Gemini is used as the question-generation and explanation service; it is not the database and is not responsible for remembering the semester.
+
+The target daily generation capacity is 20 IPS questions + 20 JavaScript questions + 20 Mathematics MCQs = 60 questions. Based on the user’s Google AI Studio Free-tier dashboard observed on 3 November 2026, Gemini 3.8 Flash shows 5 RPM, 250,000 TPM and 20 RPD. The proposed generation plan uses up to 12 primary-model requests per full daily set, leaving 8 requests of the displayed RPD for retries and other generation. This is a target based on the currently displayed quota, not a permanent Google guarantee. The application must track its own usage, handle provider changes and never enable paid billing or paid fallback.
+
+2. Product vision
+
+PracticeGO = Practice, Solve, Analyse, Improve.
+
+Build an engineering-style study workbench, not a generic chatbot, gamified quiz app or neon AI dashboard. It should make the learner’s own syllabus the boundary of practice and make improvement visible over an entire academic term.
+
+Product principles
+
+Syllabus-first: Do not teach or test concepts that have not been added and approved.
+
+Coding-first for IPS: Most IPS practice should require writing, reading or debugging code, not answering MCQs.
+
+MCQ-only for Mathematics: The Mathematics module must not introduce coding questions.
+
+Persistent academic memory: Previous topics, questions and attempts remain available throughout the term and after app restarts.
+
+Cumulative learning: New questions can combine the current topic with approved earlier topics.
+
+Evidence over prediction: Label classic problems and past-paper matches honestly. Never invent exam probability or claim a question will appear.
+
+Local control: Keep the database, files, code execution and history on the Mac. Send only approved, relevant excerpts to Gemini.
+
+No paid fallback: Never enable paid API billing, upgrade a project, or silently switch to a paid model.
+
+Verifiable output: AI-generated answers are drafts until they pass appropriate checks.
+
+3. Goals and non-goals
+
+Goals for version 1.0
+
+Native-feeling macOS desktop application with the locked PracticeGO design system.
+
+Import PDFs, text notes and manually entered syllabi.
+
+Detect text-based versus image/scanned PDF pages; extract content and provide a local OCR fallback for scanned material.
+
+Organise subjects, terms, units, topics, prerequisites and learning status.
+
+Generate and save 20 questions per subject per daily target, with configurable batch sizes.
+
+Provide a Java compiler/test runner and JavaScript runtime/test runner on the Mac.
+
+Provide a true full-screen, distraction-free coding workspace.
+
+Provide Mathematics MCQ practice, timed sets and answer review.
+
+Maintain question provenance, all attempts, test results, revisions and progress analytics.
+
+Create and restore local backups; export a full term archive.
+
+Explicit non-goals for version 1.0
+
+Mobile app or multi-device sync.
+
+Multi-user accounts, classrooms, leaderboards or social features.
+
+Paid Gemini API usage, subscription billing or automatic tier upgrades.
+
+Dependence on Gemini Search grounding for finding classic questions. The user’s current dashboard shows zero quota for Gemini 3-and-newer Search grounding. Use a curated classic-problem catalogue with source references instead.
+
+General DSA curriculum beyond topics uploaded or approved by the learner.
+
+Full IDE features such as Git, package managers, arbitrary dependency installation or unrestricted terminal access.
+
+AI-generated changes to the user’s source notes without explicit approval.
+
+4. Target user and primary use cases
+
+Primary user
+
+A single learner using a Mac, with beginner-to-intermediate programming experience, who wants class-aligned practice and a reliable record of learning progress. The app should be understandable without requiring software-engineering expertise.
+
+Core use cases
+
+Import a lecture PDF and have PracticeGO identify its topics and subtopics.
+
+Review the extracted topics, correct them and mark what has actually been taught.
+
+Generate a question set from one topic or a cumulative mix of approved topics.
+
+Solve Java or JavaScript questions in the app, run test cases locally and submit an attempt.
+
+Practise Mathematics using MCQs only, with timed and untimed modes.
+
+Find a previous question, inspect an old attempt and retry it without losing the original record.
+
+Review weak topics and build a targeted revision set.
+
+Back up the term and restore it later.
+
+5. Locked visual and interaction design
+
+The visual identity is locked and should not be changed casually during implementation.
+
+Design tokens
+
+Overall theme: Graphite dark.
+
+Primary accent: Teal.
+
+IPS subject accent: Amber/orange.
+
+Web Development subject accent: Electric blue.
+
+Mathematics subject accent: Emerald.
+
+UI typeface: IBM Plex Sans.
+
+Code and technical data typeface: IBM Plex Mono.
+
+Style: Professional engineering workbench; restrained, clear and information-dense where useful.
+
+Avoid: Childish rounded fonts, excessive gradients, neon glow on every card, decorative AI imagery, huge empty hero sections, unnecessary gamification and low-contrast text.
+
+Suggested starting tokens (refine through implementation, but preserve the colour relationships):
+
+Token
+
+Suggested value
+
+Usage
+
+Background
+
+#111719
+
+App background
+
+Surface 1
+
+#192124
+
+Main panels
+
+Surface 2
+
+#202A2E
+
+Elevated cards and controls
+
+Border
+
+#303B40
+
+Dividers and panel edges
+
+Primary teal
+
+#18B6A4
+
+Primary actions and global selection
+
+IPS amber
+
+#E99A3D
+
+IPS labels and progress
+
+Web blue
+
+#4C9FE6
+
+JavaScript module labels and progress
+
+Maths emerald
+
+#38A879
+
+Mathematics labels and progress
+
+Main text
+
+#E8EEEE
+
+Primary text
+
+Muted text
+
+#98A6AA
+
+Secondary information
+
+Use semantic colours consistently; do not use subject accent colours as arbitrary decoration.
+
+Typography rules
+
+IBM Plex Sans: navigation, headings, body, prompts, buttons and explanations.
+
+IBM Plex Mono: code, line numbers, terminal, input/output, test-case IDs, technical metadata and selected metrics.
+
+Clear hierarchy; body text must remain comfortable at normal macOS viewing distance.
+
+Support editor font-size controls independently from application UI font size.
+
+Layout rules
+
+Persistent left navigation on normal application screens.
+
+Content-first layouts; avoid oversized hero banners that push practice content below the fold.
+
+Dashboard cards should show useful state, not made-up demo counts.
+
+Use responsive split panes and resizable dividers in coding views.
+
+Respect macOS window resizing, Retina displays, keyboard navigation and native full-screen behaviour.
+
+Rotating dashboard quote
+
+Show one short quote or original PracticeGO learning statement on the dashboard.
+
+Change the quote each time the app is newly launched.
+
+Do not repeat a quote until the active quote collection has been shown once.
+
+Persist quote history locally so relaunching the app does not reset the cycle.
+
+Use original or properly licensed quotes; do not depend on an AI request to generate a quote at launch.
+
+Quote selection must be deterministic enough to avoid repeating the immediately previous quote.
+
+Figure 1. Approved PracticeGO UI concept. Placeholder content in the concept image must be replaced with live application data.
+
+6. Information architecture and screens
+
+Main navigation
+
+Dashboard
+
+Practice
+
+Question Bank
+
+Study Plan
+
+Syllabus & Materials
+
+Analytics
+
+AI Generation
+
+Settings & Data
+
+6.1 Dashboard
+
+Display: - Rotating launch quote. - Today’s target and completion state, configurable by the learner. - Three subject cards with current topic, questions attempted, accuracy and progress. - Continue Practising action that restores the last active question/session. - Quick actions: Generate Questions, Resume Practice, Review Mistakes, View Syllabus. - Recent question banks and recent activity. - AI quota status (remaining locally tracked requests and last-known provider limits), with a clear warning that provider quotas can change.
+
+Do not show fabricated streaks, accuracy or question totals. An empty new account should display useful onboarding prompts and zero-state guidance.
+
+6.2 Syllabus & Materials
+
+Create academic term/semester and subject containers.
+
+Import PDF, TXT and Markdown notes; accept manual topic entry.
+
+Preserve original files in the app data directory.
+
+Extract text per page and preserve page references.
+
+Detect pages with little/no extractable text and route them to local OCR.
+
+Show extracted topic tree with page/source references.
+
+Let the learner rename, merge, split, reorder, approve or reject topics.
+
+Topic learning states: Not Started, Currently Learning, Learned, Practised, Mastered, Needs Revision.
+
+Track when a topic was added, approved, learned and last revised.
+
+Support topic prerequisites and links to older topics.
+
+Initial IPS seed topics from the two uploaded lecture PDFs: - Counting factors: brute force and square-root optimisation. - Prime-number checking and factor reasoning. - Counting loop iterations and loop boundaries. - Nested loops and triangular iteration counts. - Multiplicative/divisive (logarithmic) loops. - Comparing algorithms by iteration growth. - Big-O introduction, dominant terms, lower-order terms and constant coefficients. - Big-O limitations and differences between asymptotic growth and actual runtime. - Time Limit Exceeded (TLE) reasoning and rough operation estimates. - Arrays, indexing and operation complexity. - Majority Element: brute force, sorting and Moore’s Voting Algorithm.
+
+Do not add other IPS/DSA topics until the learner imports or approves them. Mathematics and Web Development topics must be populated from the learner’s own material or manual entries; do not assume a syllabus.
+
+6.3 AI Question Generation
+
+Inputs: - Subject and term. - Current topic(s), selected prior topics and cumulative mode. - Question type and difficulty. - Question count and batch size. - Optional constraints or instructor emphasis. - Whether to include classic questions, past-paper matches or AI-created variations.
+
+Modes: - Current Topic: only approved selected topic(s). - Cumulative: current topic plus selected previously learned topics. - Revision: prioritise weak, incorrect, skipped and due-for-review questions. - Exam Practice: use uploaded past-paper evidence and current approved syllabus; never claim certainty about future exams.
+
+Generation rules: - Respect each subject’s practice mode (IPS coding-first, Mathematics MCQ-only, JavaScript coding/practical). - Store each batch immediately after validation. - Return strict structured JSON using a schema; validate with Pydantic before saving. - Reject duplicate or near-duplicate questions within the same bank where practical. - Include source topic IDs, source material IDs/page references, model ID, prompt version, generated timestamp and verification state. - Mark AI output as Draft until validation passes.
+
+6.4 Question Bank
+
+Filter by subject, term, topic, difficulty, question type, provenance, date and status.
+
+Search question text and tags.
+
+Display saved banks with question count and completion status.
+
+Open any old question and see its complete attempt history.
+
+Allow favourite, bookmark, archive and add-to-revision actions.
+
+Never delete a question or attempt automatically.
+
+6.5 Practice session
+
+Show one question at a time with clear previous/next navigation.
+
+Show question number, progress, difficulty, topic, constraints and examples.
+
+Support hints and solution reveal only when the learner requests them.
+
+Allow marking a question for review.
+
+Save session progress automatically.
+
+Provide untimed practice and timed assessment modes.
+
+6.6 IPS — Java coding workspace
+
+Question content: - Problem statement, examples, constraints and expected input/output format. - Topic and difficulty labels. - Hint ladder (progressive hints, optional). - Expected time/space complexity where appropriate; hide until after submission if desired. - Provenance label: Classic Problem, AI-Generated, Adapted Variation or Uploaded Past Paper.
+
+Editor requirements: - CodeMirror 6 editor with Java syntax highlighting, line numbers, bracket matching and configurable font size. - Starter code and reset-to-starter action. - Autosave draft continuously with clear save status. - Run sample tests, run all tests and run custom input. - Console/output panel and per-test pass/fail results. - Submit attempt and preserve the submitted source snapshot. - Show compile errors, runtime errors, standard output and test failures clearly. - Display measured runtime where available; do not present unstable local runtime as an official online-judge comparison. - After submission, provide an explanation and complexity feedback. The learner’s attempt remains immutable.
+
+True full-screen coding mode is mandatory: - Use macOS native full-screen window support and an in-app distraction-free editor mode. - Hide the global sidebar and collapse the problem statement panel when requested. - Let the editor expand to the maximum available window width and height. - Provide a resizable/collapsible problem panel, editor panel and bottom test/console panel. - Keep test status visible without stealing editor space. - Provide a clear Exit Full Screen action and keyboard shortcut; do not trap the user. - Support editor-only, editor + problem, and editor + tests layouts. - Persist the learner’s preferred split ratios and font size.
+
+6.7 Web Development — JavaScript workspace
+
+Same practice/editor shell as IPS, but with JavaScript runtime.
+
+JavaScript coding, output prediction, debugging, fill-the-gap and practical exercises.
+
+Use Node.js for deterministic JS execution in v1.0.
+
+Distinguish Node-based exercises from browser-DOM exercises. Browser DOM preview is a later enhancement unless explicitly required by the imported syllabus.
+
+Save code snapshots and test results for every attempt.
+
+Keep the JavaScript syllabus strictly within approved topics.
+
+6.8 Mathematics — MCQ-only module
+
+MCQ is the only question format in this module.
+
+Four or another specified number of options according to question schema; one or more correct answers only if explicitly defined by question type.
+
+Single-answer MCQ by default.
+
+Timed tests, untimed practice and revision sessions.
+
+Show worked solution and reasoning after submission or on request.
+
+Record answer selected, correctness, time taken, attempts and topic.
+
+Check arithmetic/algebra deterministically where practical. If validation cannot establish correctness, mark the item Needs Review rather than Verified.
+
+Never add coding questions to Mathematics.
+
+6.9 Results and review
+
+Score and accuracy.
+
+Correct, incorrect, skipped and flagged counts.
+
+Time taken.
+
+Topic-level performance.
+
+For coding: compiler status, passed/failed tests and submitted code snapshot.
+
+Explanation and reference solution.
+
+Add wrong/uncertain items to revision queue.
+
+Permit retake without overwriting the earlier attempt.
+
+6.10 Analytics and Study Plan
+
+Subject-wise accuracy and attempts.
+
+Topic-level strengths and weaknesses.
+
+Learning activity by day/week/term.
+
+Repeated error patterns (for example, off-by-one loop bounds or wrong Big-O classification) when evidence exists.
+
+Revision queue and due items.
+
+Configurable daily targets; the 60-question goal is a suggested target, not a forced daily generation job.
+
+No shame-based streaks or manipulative notifications.
+
+6.11 Settings & Data
+
+API key setup and test connection.
+
+Model routing and last-known quotas.
+
+API usage ledger and requests per model/day.
+
+Free-tier-only mode; paid fallback permanently disabled in v1.0.
+
+Data permission controls for sending selected notes to Gemini.
+
+Backup, restore, export and import term archive.
+
+Font size, accent intensity, editor layout and launch behaviour.
+
+Clear all data only behind an explicit typed confirmation and an export reminder.
+
+7. Subject rules and question mix
+
+IPS — Java (coding-first)
+
+Recommended mix per 20-question bank: - 10 coding implementation/problem-solving questions. - 5 code tracing/output prediction questions. - 3 debugging/fix-the-code questions. - 2 conceptual/comparison questions.
+
+This is a configurable default, not a fixed requirement if the instructor’s exam format differs. MCQs may be included when explicitly requested, but must not dominate IPS practice.
+
+Mathematics (MCQ only)
+
+20 MCQs per target bank. Include topic coverage, difficulty distribution, answer key, worked explanation and validation metadata. Do not generate open-ended coding tasks.
+
+Web Development — JavaScript
+
+Recommended mix per 20-question bank: - 8 write-code tasks. - 5 output prediction/code tracing tasks. - 4 debugging tasks. - 3 conceptual or syntax application questions.
+
+Only use concepts in the approved JavaScript syllabus.
+
+8. Classic questions and exam relevance
+
+PracticeGO must distinguish four provenance types:
+
+Classic Problem: A widely recognised programming/algorithm problem, with a source/reference where available.
+
+AI-Generated: Newly generated by the configured Gemini model.
+
+Adapted Variation: A new variant of a classic or class problem; clearly labelled as a variation.
+
+Past-Paper Match: Taken or adapted from an uploaded exam paper, with file/page/year metadata when available.
+
+For a classic problem, store canonical name, original source URL or book/reference when verified, topic tags, supported approaches, known complexity and any licence/attribution note. Examples may include Majority Element / Moore’s Voting Algorithm because it appears in the uploaded IPS lecture notes.
+
+Do not display fabricated exam probabilities such as “92% chance of appearing.” Instead show explainable evidence labels: Directly in notes, Seen in uploaded past paper, Repeated in uploaded papers, Classic problem aligned to syllabus, or AI-created practice.
+
+9. Gemini API and zero-cost policy
+
+User’s observed Google AI Studio Free-tier dashboard (3 November 2026)
+
+These are the limits visible in the user’s own PracticeGO/PracticeGO-related API project screenshot/text. Treat them as a dated snapshot, not a permanent Google guarantee.
+
+Model shown in dashboard
+
+RPM
+
+TPM
+
+RPD
+
+Intended use
+
+Gemini 3.8 Flash
+
+5
+
+250,000
+
+20
+
+Primary question generation and complex explanations
+
+Gemini 3.5 Flash Lite
+
+15
+
+250,000
+
+500
+
+Lightweight extraction, tagging, formatting and simple tasks
+
+Gemini 3.1 Flash Lite
+
+15
+
+250,000
+
+500
+
+Optional secondary lightweight route
+
+Gemini 3.1 Pro
+
+0
+
+0
+
+0
+
+Not available on this API project snapshot
+
+Gemini 4 Argon
+
+0
+
+0
+
+0
+
+Not available on this API project snapshot
+
+Gemini 3 and newer Search grounding
+
+0
+
+—
+
+0
+
+Do not depend on this for v1.0 search
+
+The Gemini 3.8 Flash model ID is gemini-3.8-flash. The user dashboard also lists Gemini 3.5 Flash Lite; verify the API model ID against the live model list during setup rather than assuming a name. Google’s official model documentation lists structured outputs, function calling, thinking and input support including PDF for Gemini 3.8 Flash. API rate limits are project-specific and can change. RPD resets at midnight Pacific time according to Google’s rate-limit documentation.
+
+Daily generation budget
+
+Target: 60 questions per day, 20 per subject.
+
+Recommended request plan for Gemini 3.8 Flash: - IPS: 4 batches × 5 questions = 4 requests. - JavaScript: 4 batches × 5 questions = 4 requests. - Mathematics: 4 batches × 5 MCQs = 4 requests. - Total: 12 requests/day, within the user’s currently displayed RPD of 20, leaving 8 requests for retries/manual generation/other question sets.
+
+The app must pace calls below the currently displayed 5 RPM limit (e.g. no more than 4 requests per minute), monitor prompt/output token usage against TPM, persist every successful batch immediately and allow generation to resume after an interruption. Do not assume that an output-size target always fits; validate real usage during testing.
+
+Use Gemini 3.5 Flash Lite for supporting tasks that do not need high reasoning quality, keeping the 3.8 Flash quota for question generation and demanding explanations. Do not silently send tasks to a model with a zero quota.
+
+API safeguards
+
+No paid billing setup, paid model routing or paid fallback.
+
+Keep API key in macOS Keychain (preferred) or a protected local secret store; never commit it or log it.
+
+The API key must never appear in frontend source, browser devtools, crash reports or application logs.
+
+User explicitly approves sending selected content to Google’s API. Show a per-document or per-course permission setting.
+
+Send only relevant extracted topic chunks and the minimum prior-topic context; never upload the entire semester archive automatically.
+
+Clearly explain that Gemini Free-tier API content may be used by Google to improve products; the learner must opt in before sending notes.
+
+Track local per-model request counts and estimated token usage. Label quota values as last-known/observed, not authoritative live values.
+
+Handle HTTP 429 separately from transient 5xx/network failures. On daily quota exhaustion, pause the queued bank until the provider reset window; do not rapidly retry.
+
+Calculate the reset in America/Los_Angeles and convert to the user’s local time. Do not hardcode a fixed IST offset because daylight saving changes.
+
+Validate the configured model ID at setup against the API’s available models or a low-cost connection check.
+
+Use Gemini structured output/JSON schema and Pydantic validation. If schema validation fails, allow a bounded repair attempt, then mark the batch as failed/needs review.
+
+10. Document ingestion and semester knowledge
+
+Pipeline: 1. Copy the source file into the local materials folder; calculate a content hash to avoid accidental duplicates. 2. Extract text per page with PyMuPDF. 3. Detect pages with insufficient text and route them to a local OCR adapter. 4. Preserve page boundaries, headings, tables where extractable and links to source pages. 5. Chunk extracted content by topic/heading/page, retaining source file ID and page range. 6. Suggest topics and relationships; learner approves before they become active syllabus topics. 7. Store material chunks and topic mappings locally. 8. At generation time retrieve only chunks mapped to the selected topics and approved prerequisites/previous topics.
+
+The initial two IPS PDFs are image-heavy lecture notes. The OCR path is therefore a core requirement, not an optional nice-to-have. Build OCR as a replaceable adapter and prove it against these exact sample PDFs during the ingestion milestone. OCR output must be reviewable and must retain page references.
+
+11. Local code execution and safety
+
+Supported runtimes in v1.0
+
+Java: installed JDK, check java and javac on first launch.
+
+JavaScript: installed Node.js runtime, check version on first launch.
+
+Do not auto-install packages or runtimes without user consent.
+
+Runner design
+
+The frontend cannot execute arbitrary shell commands.
+
+Backend accepts only approved languages and structured run requests.
+
+Use subprocess argument arrays, not shell string concatenation.
+
+Create a unique temporary directory per run; write only the required source and harness files there.
+
+Apply compile/run timeouts, process-group termination, output-size caps and a configurable test-case limit.
+
+Use a minimal environment and do not pass the Gemini key or application secrets into the child process.
+
+Clean temporary files after a run, except explicitly saved artifacts.
+
+Add tests for infinite loops, huge output, malformed code, compiler failure and repeated runs.
+
+Investigate macOS sandboxing/least-privilege process isolation. Do not claim strong OS-level isolation until it has been implemented and tested. If a secure boundary is not available in the MVP, label code execution as running locally with restricted time/output controls and do not execute untrusted downloaded programs automatically.
+
+Evaluation
+
+Use public sample tests for learner feedback and hidden tests for submission scoring.
+
+Keep expected outputs and reference solutions private from the editor until the learner asks for a solution.
+
+Compare normalized outputs carefully; allow per-question custom validators where string comparison is insufficient.
+
+Store compiler output, test results, runtime, and source snapshot per attempt.
+
+Do not treat local runtime as directly comparable to online judge timings.
+
+12. Data persistence and database model
+
+Storage location
+
+Use macOS Application Support, e.g. ~/Library/Application Support/PracticeGO/.
+
+Suggested structure:
+
+PracticeGO/  practicego.sqlite  materials/originals/  materials/extracted/  workspaces/submissions/  backups/automatic/  exports/  logs/
+
+Core entities/tables
+
+academic_terms
+
+subjects
+
+courses
+
+topics
+
+topic_prerequisites
+
+materials
+
+material_pages
+
+material_chunks
+
+topic_material_links
+
+question_banks
+
+questions
+
+question_sources
+
+question_topics
+
+test_cases
+
+reference_solutions
+
+attempts
+
+attempt_test_results
+
+study_sessions
+
+revision_queue
+
+daily_goals
+
+quote_library
+
+quote_history
+
+api_usage_ledger
+
+app_settings
+
+schema_migrations
+
+Persistence rules
+
+Every submitted attempt is append-only; a new attempt never overwrites an older attempt.
+
+Every question stores its source/provenance and topic mapping.
+
+Every generated bank stores model ID, prompt version, generation date, input topic references and validation status.
+
+Use foreign keys, indexes, transactions and schema migrations.
+
+Enable SQLite WAL mode where appropriate and use consistent backup snapshots.
+
+Keep all previous academic terms accessible; archive rather than delete.
+
+Provide export/import of a full term, including original materials, question banks, attempt history and progress.
+
+Back up automatically and provide an explicit backup verification/restore workflow.
+
+Reinstalling/updating the app must not delete user data.
+
+Semester continuity
+
+The database is the source of truth for academic memory. The AI receives retrieved context but does not own the history. A cumulative generation request must be constructed from: - current topic(s), - approved prior topic(s), - prerequisite relationships, - selected earlier notes, - the learner’s weak areas and previous mistakes, if relevant.
+
+Do not include unapproved or not-yet-taught topics unless the learner explicitly enables preview/extension practice.
+
+13. Suggested technical architecture
+
+Layer
+
+Recommendation
+
+Responsibility
+
+Desktop shell
+
+Tauri 2
+
+macOS app window, packaging, native integration
+
+Frontend
+
+React + TypeScript
+
+Screens, navigation, editor and user interactions
+
+UI styling
+
+CSS variables/design tokens
+
+Locked PracticeGO visual system
+
+Code editor
+
+CodeMirror 6
+
+Java and JavaScript editing, full-screen layouts
+
+Local backend
+
+Python + FastAPI sidecar
+
+PDF processing, Gemini integration, question logic, runner orchestration
+
+Database
+
+SQLite
+
+Persistent academic records
+
+PDF extraction
+
+PyMuPDF
+
+Text/page extraction
+
+OCR
+
+Local OCR adapter
+
+Scanned notes and image-based PDFs
+
+Java execution
+
+Local JDK
+
+Compile/run/test Java submissions
+
+JavaScript execution
+
+Local Node.js
+
+Run/test JavaScript submissions
+
+AI
+
+Gemini Developer API Free tier
+
+Question generation and explanations
+
+Validation
+
+Pydantic + local test harnesses
+
+Schema and answer validation
+
+Architecture rules
+
+App and FastAPI sidecar communicate only over loopback (127.0.0.1) with a per-launch random token or equivalent local authentication.
+
+Do not bind the local API to 0.0.0.0.
+
+Keep network access limited to Gemini API calls explicitly initiated by the user/app workflow.
+
+Use typed API contracts and versioned response schemas.
+
+Keep API/provider logic behind an interface so a model ID can be changed without rewriting subject modules.
+
+Keep the AI provider separate from local persistence and local code execution.
+
+Provide a clear health/status screen for backend, database, Java, Node and Gemini connection.
+
+Suggested repository layout
+
+practicego/  apps/    desktop/                  # Tauri + React + TypeScript  backend/    app/      api/                    # FastAPI routes      ai/                     # Gemini client, routing, quota ledger      ingestion/              # PDF extraction, OCR adapters, chunking      syllabus/               # Topics, prerequisites, approval      questions/              # Schemas, generation, provenance, validation      runners/                # Java and Node execution      analytics/              # Performance and revision calculations      storage/                # SQLite repositories and migrations      backups/                # Export, snapshot and restore  tests/    unit/    integration/    fixtures/                 # Include the two initial IPS PDFs  docs/    PRD.md    ARCHITECTURE.md    DATA_MODEL.md    SECURITY.md    CHANGELOG.md
+
+This is a proposed structure; Antigravity should inspect the installed toolchain and refine it before scaffolding.
+
+14. Non-functional requirements
+
+Reliability
+
+A failed AI request must not erase completed batches or user work.
+
+Autosave code drafts and session progress.
+
+Database migrations must be tested against a copy of existing data.
+
+Backups must be restorable, not merely created.
+
+Performance
+
+Dashboard should open promptly without waiting for Gemini.
+
+Database search and question navigation should remain local and responsive.
+
+PDF extraction/OCR should run in background tasks with visible progress and cancellation.
+
+AI generation must not freeze the UI.
+
+Code execution must have clear running/cancelled/timed-out states.
+
+Privacy and security
+
+Local by default for files, records, attempts and code.
+
+Explicit consent before sending excerpts to Gemini.
+
+No API key in source control or logs.
+
+No paid billing or paid fallback.
+
+Local service listens only on loopback and validates its local client token.
+
+Restrict runner inputs and process resources; continue security hardening before release.
+
+Accessibility and usability
+
+Keyboard-accessible navigation and editor controls.
+
+High contrast and visible focus states.
+
+Do not rely on colour alone to communicate status.
+
+Resizable panels and usable layouts on smaller MacBook screens.
+
+Clear empty, loading, error, offline and quota-exhausted states.
+
+15. Acceptance criteria
+
+Product and UI
+
+☐ App launches on the target Apple Silicon Mac.
+
+☐ Visual design matches graphite + teal, with amber IPS, blue Web Dev and emerald Mathematics accents.
+
+☐ IBM Plex Sans and IBM Plex Mono are applied consistently.
+
+☐ Dashboard quote changes each new launch and does not repeat before the quote cycle completes.
+
+☐ Subject navigation and dashboards display real persisted counts, not mock data.
+
+☐ Full-screen editor expands across the available app window and can restore the normal layout.
+
+Syllabus and materials
+
+☐ Import both provided Time Complexity PDFs.
+
+☐ Extract readable pages and detect image-only pages.
+
+☐ OCR can process scanned/image pages; learner can inspect and correct extraction.
+
+☐ Topic suggestions include the initial IPS topics listed in this PRD.
+
+☐ No topic becomes eligible for question generation until approved.
+
+☐ The app preserves page-level source references.
+
+AI generation
+
+☐ Configure Gemini 3.8 Flash with the verified model ID.
+
+☐ Configure Gemini 3.5 Flash Lite for lightweight tasks after verifying its actual API model ID.
+
+☐ Reject malformed JSON and unsupported topics.
+
+☐ Generate 20 IPS questions, 20 JavaScript questions and 20 Mathematics MCQs in a test run.
+
+☐ The daily plan uses no more than 12 Gemini 3.8 Flash requests for the three banks (four batches of five per subject), unless user changes batch size.
+
+☐ Local API usage ledger records each request and estimated token usage.
+
+☐ 429/quota exhaustion pauses work and preserves completed batches.
+
+☐ No request can switch to a paid model or enable billing.
+
+☐ Gemini prompts receive only relevant, user-approved topic excerpts.
+
+Subject logic
+
+☐ IPS banks are coding-first and respect current uploaded IPS topics.
+
+☐ Mathematics produces MCQs only.
+
+☐ Web Development produces JavaScript tasks using approved topics only.
+
+☐ Cumulative mode mixes only approved current and prior topics.
+
+☐ Classic problems and uploaded past-paper matches have clear provenance labels.
+
+Code execution
+
+☐ Java source compiles and runs locally with the installed JDK.
+
+☐ JavaScript source runs locally with the installed Node.js.
+
+☐ Sample and hidden tests can be evaluated.
+
+☐ Infinite loop, oversized output and compile/runtime failure tests behave safely.
+
+☐ Every attempt stores an immutable source snapshot and test results.
+
+☐ Full-screen editor, split-pane resizing and problem-panel collapse work.
+
+Data and history
+
+☐ Restarting the app preserves all subjects, topics, files, banks, attempts and metrics.
+
+☐ Retaking a question creates a new attempt rather than overwriting history.
+
+☐ Full-term export and restore pass a round-trip test.
+
+☐ Automatic backup is verified by an actual restore test.
+
+16. Implementation plan for Antigravity
+
+Antigravity should execute these milestones sequentially. At the start of each milestone, inspect the current repo/environment, state what will change and list tests. After implementation, run tests, show a concise diff summary and wait for review before moving to the next major milestone.
+
+Milestone
+
+Deliverable
+
+Estimated focused work
+
+M0 — Discovery and setup
+
+Inspect Mac toolchain, repo, Tauri/Python/Node/JDK availability; finalise architecture and scaffold
+
+1–2 days
+
+M1 — Design system and navigation
+
+Graphite/teal theme, IBM fonts, app shell, navigation, responsive screen skeletons
+
+2–3 days
+
+M2 — Database and semester model
+
+SQLite schema, migrations, subjects, terms, topics, statuses, append-only attempts
+
+3–4 days
+
+M3 — Materials and syllabus ingestion
+
+PDF import, page extraction, OCR adapter, topic review and approval
+
+3–5 days
+
+M4 — Gemini integration
+
+Secure key storage, model verification, JSON schema, usage ledger, quota handling, consent
+
+3–4 days
+
+M5 — Question engine
+
+IPS/JS/Maths generation, provenance, classic catalogue, cumulative and revision modes
+
+3–5 days
+
+M6 — Java/JS workspaces
+
+CodeMirror editor, Java/Node runners, test harness, full-screen layouts, attempt snapshots
+
+5–7 days
+
+M7 — Mathematics and assessments
+
+MCQ practice, timer, scoring, explanations, review mode
+
+2–3 days
+
+M8 — Analytics, study plan and quote cycle
+
+Progress views, revision queue, daily goals, rotating launch quotes
+
+2–3 days
+
+M9 — Hardening and packaging
+
+Security tests, recovery, backup restore, performance, macOS packaging and release checks
+
+4–6 days
+
+Estimated total: 28–42 focused working days (approximately 170–250 focused hours) for a feature-complete and tested version 1.0, allowing for integration fixes and beginner learning time. Some work can overlap, but testing and integration cannot be skipped.
+
+Practical elapsed-time estimate
+
+Clickable UI prototype: about 3–5 days.
+
+Usable MVP: about 3–5 weeks of focused work. The MVP should include dashboard, syllabus/topic approval, persistent storage, basic Gemini question generation, Mathematics MCQs, and one working local coding runner.
+
+Stable v1.0: about 6–9 weeks at roughly 5–6 focused hours per working day.
+
+At 2–3 hours per day as a beginner: plan for approximately 10–16 calendar weeks. This is an estimate, not a delivery promise; environment issues, OCR quality, runner security and API changes can extend it.
+
+The first useful version should be delivered before advanced analytics or visual polish is complete. Do not spend weeks polishing a dashboard before the question, compiler and storage flows work end-to-end.
+
+17. Antigravity working instructions
+
+Read this PRD fully before editing files.
+
+Inspect the existing workspace and report installed versions of macOS, Node.js, Python, Java/JDK, Tauri prerequisites and available disk space. Do not install or upgrade anything without permission.
+
+Produce docs/ARCHITECTURE.md, docs/DATA_MODEL.md, docs/SECURITY.md and a milestone checklist.
+
+Identify risks and validate the highest-risk assumptions early: local OCR against the supplied lecture PDFs, Gemini free-tier structured output and quota handling, Java/Node execution on macOS, and Tauri sidecar lifecycle.
+
+Build one vertical slice first: import one PDF → approve one topic → generate one question → solve/submit → persist attempt → restart app → verify history remains.
+
+Do not scaffold every screen with fake data and call the product complete. Use seeded sample data only in a clearly labelled development/demo mode.
+
+Add automated tests with each feature. Keep a passing test baseline and avoid broad unreviewed refactors.
+
+Keep the API layer, persistence layer and code runner separate. Never allow the frontend to run arbitrary shell commands.
+
+Keep a visible FREE_TIER_ONLY setting enabled by default. Never add paid billing or paid fallback logic.
+
+Update the PRD/architecture/changelog when an approved decision changes. Do not silently change design tokens, subject rules or retention rules.
+
+After each milestone, run unit and integration tests, launch the desktop app, test core flows and provide screenshots or a short verification report.
+
+Explain non-trivial technical decisions and terminal commands in beginner-friendly language; do not assume the product owner already knows the development jargon.
+
+Do not declare v1.0 complete until the acceptance criteria in Section 15 have been checked.
+
+First task to give Antigravity
+
+Read PracticeGO_PRD.md completely. Do not start implementation yet. Inspect this Mac and the current workspace, list installed toolchain versions and identify missing prerequisites. Then return: (1) a proposed architecture, (2) a repository structure, (3) the highest-risk technical assumptions and how to test them, (4) a milestone plan, and (5) any conflicts between this PRD and the current environment. Preserve the locked design system and ₹0 API-spending requirement. Wait for approval before installing packages or scaffolding the app.
+
+18. Risks and mitigations
+
+Risk
+
+Mitigation
+
+Gemini free quotas change
+
+Track requests locally, show last-known quotas, pause on 429, no paid fallback
+
+AI returns invalid or wrong questions
+
+Structured schema, local validation, test execution, Needs Review state
+
+Uploaded PDFs are scanned/image-based
+
+OCR adapter and verification against supplied IPS PDFs
+
+User sends sensitive material to free API
+
+Explicit consent, excerpt-only upload, privacy notice
+
+Compiler executes unsafe code
+
+Restricted runner, time/output limits, least privilege, security tests and honest isolation status
+
+App update damages term history
+
+Versioned migrations, automatic backups, restore tests
+
+AI introduces untaught topics
+
+Approved-topic gating and rejection checks
+
+Full-screen editor loses controls
+
+Clear escape route, persistent test status, layout restore and keyboard tests
+
+19. Decisions locked
+
+Product name: PracticeGO.
+
+Platform: macOS desktop application.
+
+Main subjects: IPS (Java), Mathematics (MCQ only), Web Development (JavaScript).
+
+Daily target: 20 questions per subject; 60 total, generated on demand.
+
+Primary API model: Gemini 3.8 Flash (gemini-3.8-flash), subject to live model verification.
+
+Lightweight API model: Gemini 3.5 Flash Lite, subject to live model ID verification.
+
+Free-tier-only; no paid API spending or paid fallback.
+
+Academic source of truth: local SQLite + local material files.
+
+Code execution: local Java JDK and Node.js.
+
+App shell: Tauri 2 + React/TypeScript + Python/FastAPI sidecar (subject to M0 feasibility check).
+
+Design: Graphite dark theme, Teal primary accent, IPS Amber, Web blue, Mathematics Emerald.
+
+Typography: IBM Plex Sans + IBM Plex Mono.
+
+Editor: true full-screen mode, collapsible problem pane and resizable split layout.
+
+Dashboard: local rotating quote on each launch, without repeating until the quote set cycles.
+
+Cumulative practice: combine only approved learned topics and selected prior topics.
+
+All attempts and revisions must remain traceable; no automatic history deletion.
+
+20. Official references
+
+These sources inform the proposed implementation and should be rechecked during M0 because models, quotas and platform releases can change.
+
+Google Antigravity overview and product surfaces — agentic development surfaces and capabilities.
+
+Google Antigravity IDE overview — editor, terminal, browser and artifact workflow.
+
+Gemini 3.8 Flash model reference — stable model ID, supported inputs, token limits and features.
+
+Gemini API rate limits — RPM, TPM, RPD, per-project scope and Pacific-time daily reset; actual limits can vary.
+
+Gemini API pricing and tiers — free-tier model access and data-use distinction between Free and Paid tiers.
+
+Gemini structured outputs — schema-constrained structured responses.
+
+End of PRD — PracticeGO v1.0

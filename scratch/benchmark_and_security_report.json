@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-11-05T09:23:25Z",
+  "platform": {
+    "os": "macOS",
+    "processor": "Apple Silicon (M5)",
+    "python": "3.12.14"
+  },
+  "benchmarks": {
+    "auth_init_ms": 0.32,
+    "java_execution_ms": 469.59,
+    "java_success": true,
+    "java_output": "15",
+    "java_memory_mb": 97.69,
+    "javascript_execution_ms": 82.75,
+    "javascript_success": true,
+    "javascript_output": "[5,10]",
+    "javascript_memory_mb": 97.69,
+    "maths_verification_5_domains_ms": 0.34,
+    "maths_verification_avg_ms": 0.07,
+    "maths_verified_domains": "5/5",
+    "analytics_overview_ms": 0.81,
+    "planner_recommendations_ms": 0.16,
+    "revision_queue_created": "rev_b126d6e5",
+    "revision_postpone_status": "postponed",
+    "revision_completed_interval": 7,
+    "peak_process_rss_mb": 62.72
+  },
+  "security": {
+    "loopback_host": "127.0.0.1",
+    "loopback_port": 8000,
+    "materials_dir_mode": "0o700",
+    "path_traversal_sanitization": {
+      "../../../etc/passwd": "passwd",
+      "../../secret.pdf": "secret.pdf",
+      "..\\..\\windows\\system32\\cmd.exe": "cmd.exe",
+      "normal_file.pdf; rm -rf /": "document.pdf",
+      "$(whoami).pdf": "__whoami_.pdf"
+    },
+    "path_traversal_safe": true,
+    "health_endpoint_public": true,
+    "unauthenticated_request_rejected": true,
+    "bad_token_rejected": true,
+    "authenticated_request_success": true,
+    "forbidden_origin_rejected": true,
+    "keychain_masked_preview": "AIza\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u20224321",
+    "raw_key_not_in_preview": false,
+    "seatbelt_available": true
+  },
+  "database_runbook": {
+    "applied_migrations": [
+      5,
+      6,
+      7
+    ],
+    "migration_duration_ms": 10.12,
+    "integrity_check": "ok",
+    "foreign_key_errors": 0,
+    "preserved_records": {
+      "topics": 6,
+      "attempts": 10,
+      "questions": 2
+    },
+    "analytics_tables_present": true,
+    "study_sessions_enhanced": true,
+    "revision_queue_enhanced": true,
+    "interrupted_migration_rollback_verified": true
+  }
+}

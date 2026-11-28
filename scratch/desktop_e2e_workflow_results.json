@@ -1,0 +1,178 @@
+{
+  "execution_time_iso": "2026-11-04T14:08:18Z",
+  "test_pdf": "/Users/pratikpradeshi/Library/Application Support/PracticeGO/materials/666e58ad4a238c169de31607f8aff7ba2540451e0216b21f8aa86460e8ef4e27_TC_2.pdf",
+  "steps": {
+    "1_upload": {
+      "status_code": 201,
+      "doc_id": "doc_ips_666e58ad4a238c169de31607f8aff7ba2540451e0216b21f8aa86460e8ef4e27",
+      "filename": "TC_2.pdf",
+      "sha256": "666e58ad4a238c169de31607f8aff7ba2540451e0216b21f8aa86460e8ef4e27",
+      "page_count": 22,
+      "duration_s": 0.6343
+    },
+    "2_3_run_ocr": {
+      "status_code": 200,
+      "run_id": "ocr_run_380bfd2b39f34eee",
+      "status": "completed",
+      "total_pages": 22,
+      "pages_with_text": 16,
+      "total_lines": 672,
+      "engine": "AppleVision",
+      "duration_ms": 4205.0255,
+      "peak_rss_mb": 274.78,
+      "wall_duration_s": 4.254
+    },
+    "4_review_workspace": {
+      "summary": {
+        "total_pages": 22,
+        "total_regions": 98,
+        "pending_count": 98
+      },
+      "page_navigation": {
+        "page_1": {
+          "page_number": 1,
+          "region_count": 10,
+          "primary_types": [
+            "printed_text",
+            "unknown",
+            "printed_text",
+            "printed_text",
+            "unknown",
+            "printed_text",
+            "printed_text",
+            "printed_text",
+            "printed_text",
+            "printed_text"
+          ],
+          "has_math": false,
+          "has_code": false
+        },
+        "page_11": {
+          "page_number": 11,
+          "region_count": 2,
+          "primary_types": [
+            "unknown",
+            "code"
+          ],
+          "has_math": false,
+          "has_code": true
+        },
+        "page_16": {
+          "page_number": 16,
+          "region_count": 7,
+          "primary_types": [
+            "code",
+            "code",
+            "code",
+            "unknown",
+            "unknown",
+            "handwritten_text",
+            "handwritten_text"
+          ],
+          "has_math": false,
+          "has_code": true
+        }
+      },
+      "page_image_bytes": 239415,
+      "region_crop_bytes": 7569
+    },
+    "5_review_actions": {
+      "accepted_region": {
+        "id": "ocr_reg_ocr_run_380bfd2b39f34eee_16_1",
+        "raw_text": "Quiz 5\nFind the bug in this attempt to count the number of elements\ndivisible by 3 in an array of size N, intended to run in ON):\npublic class BuggyCount {\npublic static int countDivisibleByThree(int[] arr) {\nint count = 0;\n\u2192 inralid index\nint n = arr.length;\nfor (int i = 0; i\nn; i++) { // bug is here\n= 0) {\nif (arrli] % 3\ncount++;",
+        "action": "accept"
+      },
+      "edited_region": {
+        "id": "ocr_reg_ocr_run_380bfd2b39f34eee_16_2",
+        "raw_text": "return\ncount;",
+        "corrected_text": "return\ncount; [Student Corrected: verified bounds O(N log N)]",
+        "action": "edit"
+      },
+      "unreadable_region": {
+        "id": "ocr_reg_ocr_run_380bfd2b39f34eee_16_3",
+        "raw_text": "\u2192 n- 1\nfor (it i=0; in; it +>",
+        "action": "mark_unreadable"
+      },
+      "suggestion_isolation_verified": false
+    },
+    "6_persistence_verification": {
+      "reviewed_count": 3,
+      "pending_count": 95,
+      "reloaded_statuses": {
+        "accepted_status": "accepted",
+        "edited_status": "edited",
+        "edited_effective_text": "return\ncount; [Student Corrected: verified bounds O(N log N)]",
+        "unreadable_status": "unreadable",
+        "unreadable_effective_text": "[UNREADABLE]"
+      },
+      "history_audit_trail_entries": 1
+    },
+    "7_syllabus_extraction": {
+      "status_code": 200,
+      "total_topics_found": 193,
+      "total_subtopics_found": 11,
+      "hierarchy_sample": [
+        {
+          "temp_id": "staged_top_1",
+          "unit_title": null,
+          "chapter_title": null,
+          "title": "Introduction to Problem Solving",
+          "subtopics_count": 0,
+          "subtopics": [],
+          "provenance": null
+        },
+        {
+          "temp_id": "staged_top_2",
+          "unit_title": null,
+          "chapter_title": null,
+          "title": "Time Complexity 2",
+          "subtopics_count": 0,
+          "subtopics": [],
+          "provenance": null
+        },
+        {
+          "temp_id": "staged_top_3",
+          "unit_title": null,
+          "chapter_title": null,
+          "title": "Agenda Overview",
+          "subtopics_count": 0,
+          "subtopics": [],
+          "provenance": null
+        },
+        {
+          "temp_id": "staged_top_4",
+          "unit_title": null,
+          "chapter_title": null,
+          "title": "Big O - Time Complexity (Recap)",
+          "subtopics_count": 0,
+          "subtopics": [],
+          "provenance": null
+        },
+        {
+          "temp_id": "staged_top_5",
+          "unit_title": null,
+          "chapter_title": null,
+          "title": "Why We Ignore Lower Order",
+          "subtopics_count": 0,
+          "subtopics": [],
+          "provenance": null
+        }
+      ],
+      "unreadable_text_leak_prevented": true
+    },
+    "8_batch_approval": {
+      "approved_topics_count": 3,
+      "created_subtopics_count": 3,
+      "saved_topic_ids": [
+        "top_ips_3a29bfa9cbfa",
+        "top_ips_00433df48502",
+        "top_ips_669b45a83f4a"
+      ],
+      "verified_learning_status": "not_started",
+      "document_topic_links_count": 3,
+      "document_subtopic_links_count": 3,
+      "daily_target_verified": true
+    }
+  },
+  "overall_status": "PASS"
+}

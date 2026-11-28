@@ -1,0 +1,15 @@
+{
+  "name": "practicego",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PracticeGO — Personal AI-powered academic learning and coding practice platform for macOS",
+  "scripts": {
+    "dev": "npm --prefix apps/desktop run dev",
+    "build": "npm --prefix apps/desktop run build",
+    "preview": "npm --prefix apps/desktop run preview"
+  },
+  "workspaces": [
+    "apps/desktop"
+  ]
+}
+
